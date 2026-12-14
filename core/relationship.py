@@ -95,8 +95,17 @@ def delete_event(event_id: int, slug: str, owner: Optional[int] = None) -> bool:
 
 
 def timeline_prompt(slug: str, owner: Optional[int] = None) -> str:
-    """时间线的 prompt 片段。空时返回空串，不占 token。"""
-    events = list_events(slug, owner, limit=MAX_TIMELINE_IN_PROMPT)
+    """时间线的 prompt 片段。空时返回空串，不占 token。
+
+    表不存在（库还没跑迁移，如 engine 被单独拿来用、或新库首次启动
+    init_db 之前）时降级为空片段：这是可选的 prompt 增强，不该让
+    整轮对话因为缺一张表崩掉。add/list 等显式 API 仍保持严格报错。
+    """
+    try:
+        events = list_events(slug, owner, limit=MAX_TIMELINE_IN_PROMPT)
+    except Exception:
+        logger.warning("relationship_timeline 不可用，跳过时间线 prompt", exc_info=True)
+        return ""
     if not events:
         return ""
     lines = ["\n---\n## 你们的共同经历（按时间）"]
@@ -160,8 +169,12 @@ def set_state(
 
 
 def state_prompt(slug: str, owner: Optional[int] = None) -> str:
-    """当前状态的 prompt 片段。"""
-    state = get_state(slug, owner)
+    """当前状态的 prompt 片段。表不存在时同 timeline_prompt 降级为空。"""
+    try:
+        state = get_state(slug, owner)
+    except Exception:
+        logger.warning("exe_states 不可用，跳过状态 prompt", exc_info=True)
+        return ""
     if not state or not (state.get("mood") or state.get("recent_context")):
         return ""
     lines = ["\n---\n## 你现在的状态"]

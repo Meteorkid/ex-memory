@@ -149,7 +149,7 @@ def _between_persona(results: list[dict]) -> dict:
     ]
     if not pairs:
         return {"n_pairs": 0}
-    values = [p["distance"] for p in pairs]
+    values: list[float] = [float(p["distance"]) for p in pairs]
     return {
         "n_pairs": len(pairs),
         "median": round(statistics.median(values), 6),
@@ -172,7 +172,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("没有可用镜像")
         return 1
 
-    results = []
+    results: list[dict] = []
     for slug, owner in mirrors:
         print(f"--- {owner}/{slug}（{len(SCRIPT)} 轮）---", flush=True)
         try:
@@ -182,7 +182,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
+    payload: dict = {
         "edge": EDGE,
         # 人格间距离：不同镜像之间的指纹差，作为「变成另一个人」的上界参照。
         # 漂移要放在 [噪声地板, 人格间距离] 这个区间里读才有意义。

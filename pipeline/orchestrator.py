@@ -438,7 +438,7 @@ def run_create_flow_api(
                 return {"error": str(exc)}
             if from_import:
                 start_idx = 1
-        generation_options = (
+        generation_options: dict = (
             {"source_grounded": True}
             if meta.get("creation_source") == "chat_import" else {}
         )

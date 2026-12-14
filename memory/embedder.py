@@ -1,6 +1,7 @@
 """Embedding API 封装：支持 OpenAI 兼容的 embedding 端点，含重试与批处理。"""
 
 import logging
+from typing import Any
 from openai import OpenAI, APIError, APITimeoutError, APIConnectionError
 from core.retry import retry_api
 from core.model_client import ModelProviderError, provider_call
@@ -20,7 +21,7 @@ class Embedder:
     def __init__(self, api_key: str, base_url: str, model: str = "BAAI/bge-m3", *, owner=None, model_config=None):
         self.owner = owner
         self.model_config = model_config
-        kwargs = {"api_key": api_key, "base_url": base_url, "timeout": 30.0}
+        kwargs: dict[str, Any] = {"api_key": api_key, "base_url": base_url, "timeout": 30.0}
         if owner is not None:
             from core.provider_transport import build_provider_http_client
 
