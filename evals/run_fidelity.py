@@ -15,7 +15,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import Optional, cast
 
 from evals.fingerprint import (
     describe,
@@ -149,7 +149,7 @@ def _between_persona(results: list[dict]) -> dict:
     ]
     if not pairs:
         return {"n_pairs": 0}
-    values: list[float] = [float(p["distance"]) for p in pairs]
+    values: list[float] = [cast(float, p["distance"]) for p in pairs]
     return {
         "n_pairs": len(pairs),
         "median": round(statistics.median(values), 6),
