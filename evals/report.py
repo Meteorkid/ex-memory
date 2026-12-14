@@ -408,7 +408,7 @@ def plot_abstention(plt, abstention: dict, out: Path):
                     fontsize=9,
                     color="white",
                 )
-        left = [l + v for l, v in zip(left, vals)]
+        left = [base + v for base, v in zip(left, vals)]
     ax.set_yticks(list(y))
     ax.set_yticklabels([labels[c] for c in order], fontsize=9)
     ax.invert_yaxis()
