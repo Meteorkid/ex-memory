@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
+          pip install -r requirements.txt -r requirements-dev.txt -r requirements-mcp.txt
 
       - name: Run tests with coverage
         run: |
@@ -101,7 +101,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
+          pip install -r requirements.txt -r requirements-dev.txt -r requirements-mcp.txt
 
       - name: Ruff lint check
         run: ruff check .
@@ -113,7 +113,19 @@ jobs:
       - name: Dependency vulnerability scan
         run: |
           pip install pip-audit
-          pip-audit --requirement requirements.txt --strict || \
+          # 已评估忽略项（2026-12-15）：以下 8 条均无上游修复版本，升级无路可走。
+          # - chromadb PYSEC-2026-311/3813/3814/3815：1.5.9 为最新版且仍受影响，
+          #   漏洞面是 Chroma HTTP server 的 collections/RBAC 接口；本项目仅用
+          #   PersistentClient 嵌入式客户端（memory/vector_store.py），不启动/暴露
+          #   Chroma server，相关端点不可达。切勿改用 HttpClient/server 模式而不复评。
+          # - orjson PYSEC-2026-4403/4404/4405/4406：3.13.0 为最新版且无修复版，
+          #   本项目无直接 import，仅为传递依赖。
+          # 上游发布修复版后应移除对应 --ignore-vuln 并升级；建议 2027-01-15 前复查。
+          pip-audit --requirement requirements.txt --strict \
+            --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813 \
+            --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815 \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 || \
             (echo "::error::依赖存在已知漏洞，请升级后再合并" && exit 1)
 
       # NFR-070：前端此前零静态检查，后端有 ruff+mypy，前端什么都没有

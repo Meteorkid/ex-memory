@@ -73,7 +73,7 @@ def parse_liuhen(file_path: str, target_name: str = "") -> list[dict]:
 def parse_wechatmsg_txt(file_path: str, target_name: str = "") -> list[dict]:
     """解析 WeChatMsg 导出的 txt。格式: 2024-01-15 20:30:45 张三\\n内容"""
     messages = []
-    current_msg = None
+    current_msg: dict | None = None
     msg_pattern = re.compile(r"^(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\s+(.+)$")
 
     with open(file_path, "r", encoding="utf-8", errors="ignore") as f:

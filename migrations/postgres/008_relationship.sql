@@ -1,4 +1,4 @@
--- 004_relationship.sql: 关系时间线与跨会话状态（Postgres）
+-- 008_relationship.sql: 关系时间线与跨会话状态（Postgres）
 
 CREATE TABLE IF NOT EXISTS relationship_timeline (
     id SERIAL PRIMARY KEY,

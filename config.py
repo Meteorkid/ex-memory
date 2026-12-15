@@ -335,7 +335,7 @@ def get_llm_client(owner=None, model_config=None):
 
 
 def get_llm_config(owner=None) -> dict:
-    cfg = {
+    cfg: dict = {
         "temperature": LLM_TEMPERATURE,
         "top_p": LLM_TOP_P,
         "frequency_penalty": LLM_FREQUENCY_PENALTY,

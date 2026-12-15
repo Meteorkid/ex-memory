@@ -118,3 +118,23 @@ class TestIncrementalUpgrade:
             )
         finally:
             conn.close()
+
+
+class TestRelationshipTables:
+    def test_relationship_tables_created(self, fresh_db):
+        # 回归：009_metered_billing 与 009_relationship 版本号重复时，
+        # 迁移运行器按版本号跳过后者，relationship_timeline 从未建表，
+        # engine 拼 prompt 时 36 个用例报 no such table。
+        assert {"relationship_timeline", "exe_states"} <= _tables(fresh_db)
+
+    def test_no_duplicate_migration_versions(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parent.parent / "migrations"
+        for dialect_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+            versions = [
+                int(f.stem.split("_")[0]) for f in dialect_dir.glob("*.sql")
+            ]
+            assert len(versions) == len(set(versions)), (
+                f"{dialect_dir.name} 迁移版本号重复: {sorted(versions)}"
+            )

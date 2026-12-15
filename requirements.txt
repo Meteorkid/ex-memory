@@ -1,15 +1,15 @@
 # ex-memory 生产依赖（兼容版本约束，CI 构建使用 requirements.lock）
 openai~=1.100.0
 chromadb~=1.5.0
-python-dotenv~=1.1.0
+python-dotenv~=1.2.2  # 1.2.2 修复 pip-audit 报告的漏洞
 prompt_toolkit~=3.0.50
-fastapi~=0.128.0
+fastapi>=0.144.0,<0.166.0  # 0.128 的 starlette 上限与 gradio 6（starlette>=1.0.1）冲突；0.133+ 支持 starlette 1.x
 # 下限由 mcp 撑起（见 requirements-mcp.txt）：官方 SDK 要求 uvicorn>=0.31.1。
 # 原为 ~=0.24.0，与 MCP 依赖不可同时满足，pip 会静默升级成不满足约束的版本。
 # 已在 uvicorn 0.54.0 上跑通全量测试（1101 passed）。
 uvicorn>=0.31.1
 pydantic~=2.13.0
-gradio~=4.44.0
+gradio>=6.16.1,<7.0  # 4.44 自身及传递依赖 pillow/starlette 有大量已知漏洞，6.16.1 为 pip-audit 报告的最低修复版
 zstandard~=0.25.0
 
 # M1 平台化依赖

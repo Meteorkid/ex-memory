@@ -74,7 +74,7 @@ def _resolve_public(host: str, port: int) -> str:
     try:
         addresses = list(
             dict.fromkeys(
-                row[4][0]
+                str(row[4][0])
                 for row in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
             )
         )
