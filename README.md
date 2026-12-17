@@ -171,6 +171,7 @@ python run.py
 | `/export-wechat` | 从本机 iTunes 备份导出微信聊天 |
 | `/keychain` | 管理 API Key（macOS Keychain） |
 | `/web` | 启动 Gradio Web 界面 |
+| `/license` | 官方构建试用/激活码（activate/refresh/deactivate） |
 | `/help` | 显示帮助 |
 | `/exit` | 退出 |
 
@@ -437,3 +438,16 @@ git push origin v0.4.0
 ## 许可证
 
 Apache License 2.0
+
+### 官方构建试用与激活（源码不受限）
+
+本项目以 Apache-2.0 开源：**源码自行编译/运行不受激活限制**，许可证授予的权利不因激活机制改变。收费定位为官方构建、托管、授权与支持。官方构建（显式设置 `EX_MEMORY_OFFICIAL_BUILD=1`）首次启动享 **7 天试用**，到期锁定付费功能但保留全部本地数据（仍可 `/list` 查看、`/export` 导出，并保留激活入口）；输入激活码继续使用，建议价 **¥9.9（待确认）**，激活码最多绑定 **3 台**设备，可解绑后换机。离线时有 3 天宽限，联网后自动复核。
+
+```text
+/license                      查看试用/授权状态
+/license activate <激活码>    激活本机
+/license refresh              联网复核授权
+/license deactivate           解绑本机（释放名额）
+```
+
+授权接口为 `https://www.imagentx.top/api/software-licenses/{trial,activate,refresh,deactivate}`（`productId=ex-memory`），可用 `EX_MEMORY_LICENSE_API_BASE` 覆盖 base URL；客户端不含硬编码密钥。

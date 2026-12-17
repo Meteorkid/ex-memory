@@ -5,6 +5,10 @@ import logging
 from commands import COMMANDS
 from commands.chat import cmd_chat
 from config import init_app, require_privacy_consent
+from core.software_license import LicenseError, default_license
+
+# 到期锁定后仍保留的入口：激活、帮助、查看与导出自己的数据。
+_ALLOWED_WHEN_LOCKED = {"license", "help", "exit", "quit", "list", "export"}
 
 logger = logging.getLogger("ex-memory")
 
@@ -21,6 +25,7 @@ def print_banner():
     print("  /list     列出所有镜像")
     print("  /export   导出 ex-memory 对话记录")
     print("  /web      启动 Gradio Web 界面")
+    print("  /license  官方构建试用/激活码")
     print("  /help     帮助")
     print("  /exit     退出")
     print()
@@ -31,6 +36,13 @@ def _dispatch(cmd: str, arg: str):
     if cmd in ("exit", "quit"):
         print("再见。")
         return "exit"
+
+    if cmd not in _ALLOWED_WHEN_LOCKED:
+        try:
+            default_license().ensure_entitlement()
+        except LicenseError as exc:
+            print(str(exc))
+            return None
 
     handler = COMMANDS.get(cmd)
     if handler is not None:
