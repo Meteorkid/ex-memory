@@ -33,4 +33,5 @@ from commands import (  # noqa: E402,F401
     backup_platform,
     proactive_tick,
     mcp,
+    license_cmd,
 )

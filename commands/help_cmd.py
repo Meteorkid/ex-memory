@@ -20,6 +20,7 @@ def cmd_help(_=""):
   /rebuild-vectors {名称} {文件}  用当前分块参数重建镜像向量库
   /keychain        管理 API Key（macOS Keychain）
   /web             启动 Web 界面（Gradio）
+  /license         官方构建试用/激活码（activate/refresh/deactivate）
   /help            显示帮助
   /exit            退出
 """)
