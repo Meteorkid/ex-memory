@@ -26,7 +26,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Mapping, Optional
 
 PRODUCT_ID = "ex-memory"
 DEFAULT_API_BASE = "https://www.imagentx.top/api/software-licenses"
@@ -61,7 +61,7 @@ class LicenseStatus:
         return self.state in ("not_required", "trial", "licensed", "grace")
 
 
-def is_official_build(env: Optional[dict[str, str]] = None) -> bool:
+def is_official_build(env: Optional[Mapping[str, str]] = None) -> bool:
     env = os.environ if env is None else env
     return env.get("EX_MEMORY_OFFICIAL_BUILD", "").strip().lower() in (
         "1",
@@ -70,12 +70,12 @@ def is_official_build(env: Optional[dict[str, str]] = None) -> bool:
     )
 
 
-def api_base(env: Optional[dict[str, str]] = None) -> str:
+def api_base(env: Optional[Mapping[str, str]] = None) -> str:
     env = os.environ if env is None else env
     return env.get("EX_MEMORY_LICENSE_API_BASE", DEFAULT_API_BASE).rstrip("/")
 
 
-def default_state_path(env: Optional[dict[str, str]] = None) -> Path:
+def default_state_path(env: Optional[Mapping[str, str]] = None) -> Path:
     env = os.environ if env is None else env
     override = env.get("EX_MEMORY_LICENSE_STATE", "").strip()
     if override:
